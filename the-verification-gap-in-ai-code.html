@@ -40,7 +40,7 @@
       "headline": "The Verification Gap in AI Code",
       "description": "96% of developers don't fully trust AI-generated code, only 48% verify it every time. The risk was never bad code, it's shipping with no verification layer.",
       "datePublished": "2026-10-07",
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-01",
       "inLanguage": "en",
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://shafaatalichoyon.com/the-verification-gap-in-ai-code.html" },
       "image": "https://shafaatalichoyon.com/assets/og/the-verification-gap-in-ai-code.png",
@@ -140,6 +140,7 @@
   .services ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;}
   .services a{color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--teal);font-size:15px;}
   .services a:hover{color:var(--teal);}
+.update-note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber,#E0892E);border-radius:10px;padding:14px 18px;margin:22px 0 4px;font-size:14.5px;color:var(--body);max-width:68ch;} .update-note b{color:var(--amber,#E0892E);font-weight:600;}
 </style>
 <script defer src="/assets/analytics.js"></script>
 <style id="sc-theme">
@@ -202,6 +203,7 @@
   <p class="byline">By <b>Md Shafaat Ali Choyon</b> <span class="creds">MPH · CHES® · MBA · MCIM</span> · builds &amp; runs AI in production · Growth, marketing &amp; health strategist · 4 min read · <time datetime="2026-10-07">Oct 7, 2026</time></p>
 
   <article>
+    <aside class="update-note" id="update-2026-12-01" aria-label="Update"><p><b>Update, <time datetime="2026-12-01">1 December 2026</time>:</b> An earlier version said 38% of developers skip verification because it takes longer than reviewing a colleague's work. Sonar's survey says 38% find reviewing AI-generated code takes more effort than reviewing human colleagues' code; it does not say they skip checks for that reason. The essay now uses Sonar's wording.</p></aside>
     <p class="lede">Sonar's 2026 State of Code Developer Survey put a number on something most engineering teams already felt: <b>96% of developers don't fully trust AI-generated code, yet only 48% verify it every time</b> before it ships.<sup class="cref"><a href="#src-1">1</a></sup> That gap has a name now, the verification gap, and it's the real story of AI in production software, not the adoption headline everyone keeps writing instead.</p>
 
       <figure class="essay-fig">
@@ -225,7 +227,7 @@
 
     <h2>The fix is process, not more caution</h2>
 
-    <p>You cannot fix a 48% verification rate by asking developers to care more, Sonar's own data shows 38% skip verification specifically because checking AI output takes longer than reviewing a colleague's work.<sup class="cref"><a href="#src-1">1</a></sup> That's a workflow design problem, not a discipline problem. The fix looks like the one I use for research: verification gates that run whether or not any individual is feeling careful that day, because the system doesn't depend on anyone's willpower to hold.</p>
+    <p>You cannot fix a 48% verification rate by asking developers to care more, Sonar's own data shows 38% of developers say reviewing AI-generated code takes more effort than reviewing a colleague's work.<sup class="cref"><a href="#src-1">1</a></sup> That's a workflow design problem, not a discipline problem. The fix looks like the one I use for research: verification gates that run whether or not any individual is feeling careful that day, because the system doesn't depend on anyone's willpower to hold.</p>
 
     <p><b>Trust in the tool was never the requirement. A checkpoint that doesn't care whether you trust the tool, that's the requirement.</b></p>
 
@@ -233,7 +235,7 @@
 
     <ul class="principles">
       <li><b>96% of developers don't fully trust AI-generated code; only 48% verify it every time, that gap is the real 2026 story, per Sonar's State of Code survey.</b></li>
-      <li><b>38% skip verification because it takes longer than reviewing human-written code, a workflow problem, not a trust problem.</b></li>
+      <li><b>38% say reviewing AI code takes more effort than reviewing human-written code, a workflow problem, not a trust problem.</b></li>
       <li><b>My own AI research practice runs ~155 sessions with zero fabricated facts because verification is a structural step, not a personal habit.</b></li>
       <li><b>The fix for AI code is the same fix for AI content: build the checkpoint into the system, don't ask individuals to supply it under deadline.</b></li>
     </ul>
