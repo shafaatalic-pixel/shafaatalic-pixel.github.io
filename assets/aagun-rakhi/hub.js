@@ -95,6 +95,7 @@
     var r = ROLE[role()] || ROLE.learner, box = $('#j-fire'); if (!box) return;
     $('.lbl', box).innerHTML = r.l; $('textarea', box).placeholder = r.ph; $('.err', box).textContent = r.err;
     var sb = $('#f-join button[type=submit]'); if (sb) sb.textContent = r.b;
+    var jm = $('#j-match'); if (jm) jm.hidden = role() !== 'learner';
   }
   $$('#f-join input[name=role]').forEach(function(x){ x.addEventListener('change', function(){ paintRole(); t('relay_role', { role: x.value }); }); });
   var jr = q.get('join'); if (jr === 'mentor' || jr === 'door') { var ri = $('#f-join input[name=role][value="' + jr + '"]'); if (ri) ri.checked = true; }
@@ -133,7 +134,7 @@
   }
 
   wire('f-join', '/api/relay/join', function(f){
-    var b = { role: role(), name: val(f,'name'), email: val(f,'email'), district: val(f,'district'), field: val(f,'field'), fire: val(f,'fire'), adult: val(f,'adult') };
+    var b = { role: role(), match: role() === 'learner' && val(f,'match') === true, name: val(f,'name'), email: val(f,'email'), district: val(f,'district'), field: val(f,'field'), fire: val(f,'fire'), adult: val(f,'adult') };
     b.lang = BN.test(b.fire + b.name) ? 'bn' : 'en';
     b._check = { name: !b.name, email: !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(b.email), fire: !b.fire };
     if (!b.adult) { var m = $('.msg', f); m.textContent = 'Please confirm you are 18 or older.'; m.classList.add('show'); b._check.adult = true; }
