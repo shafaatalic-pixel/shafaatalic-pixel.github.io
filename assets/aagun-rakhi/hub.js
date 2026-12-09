@@ -4,7 +4,7 @@
     premiere: '2026-12-31T18:00:00Z',          // 00:00 on 1 Jan in Dhaka
     hyperfollow: 'https://distrokid.com/hyperfollow/shafaatalichoyon/aagun-rakhi',
     links: { spotify:'', apple:'', ytmusic:'', youtube:'', amazon:'', deezer:'', jiosaavn:'', all:'' },   // empty = HyperFollow
-    channel: '',                               // WhatsApp Channel invite link, once created
+    channel: 'https://whatsapp.com/channel/0029Vb9ZMQX5kg7AHomm7U0T',   // WhatsApp Channel (created 9 Dec 2026)
     countFrom: 25                              // show "N people keeping a fire" only from this many joins
   };
   var AR = window.AR || {}; var t = AR.t || function(){};
@@ -79,11 +79,26 @@
     var p = $('#pane-' + name);
     if (!widgets[name] && AR.widget) widgets[name] = AR.widget($('#ts-' + name));
     p.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var first = p.querySelector('input:not([type=hidden]):not([tabindex="-1"]),textarea'); if (first) setTimeout(function(){ first.focus({ preventScroll: true }); }, 350);
+    var first = p.querySelector('input:not([type=hidden]):not([type=radio]):not([tabindex="-1"]),textarea'); if (first) setTimeout(function(){ first.focus({ preventScroll: true }); }, 350);
     t('relay_open', { pane: name });
   }
   $$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ open(b.getAttribute('data-open')); }); });
   if (location.hash === '#ask' || q.get('ask')) open('ask');
+  // Join roles: learner (default), mentor, door. ?join=mentor|door preselects one (links from the Work in 2032 page).
+  var ROLE = {
+    learner: { l: 'Your fire for 2027 <small lang="bn">২০২৭ সালে তোমার আগুন</small>', ph: 'One goal, in one line. e.g. Get my first marketing job; learn Excel well; publish my first case study', err: 'Tell us your one goal.', b: 'Join the relay' },
+    mentor:  { l: 'What can you help with? <small lang="bn">কোন বিষয়ে সাহায্য করতে পারেন?</small>', ph: 'One line. e.g. Review marketing CVs; teach Excel basics; one call a month', err: 'Tell us one thing you can help with.', b: 'Join as a mentor' },
+    door:    { l: 'What door can you open? <small lang="bn">কোন দরজাটা খুলতে পারেন?</small>', ph: 'One line. e.g. One internship in Dhaka; a live project for a student; five practice interviews', err: 'Tell us the door you can open.', b: 'Offer this door' }
+  };
+  function role(){ var r = $('#f-join input[name=role]:checked'); return r ? r.value : 'learner'; }
+  function paintRole(){
+    var r = ROLE[role()] || ROLE.learner, box = $('#j-fire'); if (!box) return;
+    $('.lbl', box).innerHTML = r.l; $('textarea', box).placeholder = r.ph; $('.err', box).textContent = r.err;
+    var sb = $('#f-join button[type=submit]'); if (sb) sb.textContent = r.b;
+  }
+  $$('#f-join input[name=role]').forEach(function(x){ x.addEventListener('change', function(){ paintRole(); t('relay_role', { role: x.value }); }); });
+  var jr = q.get('join'); if (jr === 'mentor' || jr === 'door') { var ri = $('#f-join input[name=role][value="' + jr + '"]'); if (ri) ri.checked = true; }
+  paintRole();
   if (location.hash === '#join' || q.get('join')) open('join');
   if (location.hash === '#story') open('story');
 
@@ -106,7 +121,7 @@
         return AR.post(path, body);
       }).then(function(r){
         btn.disabled = false; if (w) w.reset();
-        if (r.ok) { done(f, body, r); t('relay_' + kind, { field: body.field || '', lang: body.lang }); return; }
+        if (r.ok) { done(f, body, r); t('relay_' + kind, { field: body.field || '', lang: body.lang, role: body.role || '' }); return; }
         if (r.fields) { AR.markFields(f, r.fields); return; }
         msg.textContent = r.error === 'adult' ? 'The relay is for people 18 or older.'
           : r._status === 429 ? 'Too many tries from this device today. Please try again tomorrow.'
@@ -118,7 +133,7 @@
   }
 
   wire('f-join', '/api/relay/join', function(f){
-    var b = { name: val(f,'name'), email: val(f,'email'), district: val(f,'district'), field: val(f,'field'), fire: val(f,'fire'), adult: val(f,'adult') };
+    var b = { role: role(), name: val(f,'name'), email: val(f,'email'), district: val(f,'district'), field: val(f,'field'), fire: val(f,'fire'), adult: val(f,'adult') };
     b.lang = BN.test(b.fire + b.name) ? 'bn' : 'en';
     b._check = { name: !b.name, email: !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(b.email), fire: !b.fire };
     if (!b.adult) { var m = $('.msg', f); m.textContent = 'Please confirm you are 18 or older.'; m.classList.add('show'); b._check.adult = true; }
@@ -129,6 +144,7 @@
     var w = $('#welcome'); w.hidden = false;
     $$('.wn', w).forEach(function(x){ x.textContent = b.name.split(' ')[0]; });
     $$('.wf', w).forEach(function(x){ x.textContent = b.fire; });
+    $$('[data-wr]', w).forEach(function(x){ x.hidden = x.getAttribute('data-wr') !== b.role; });
     var em = $('#w-email input[type=email]'); if (em) em.value = b.email;
     if (b.lang === 'bn') { var bb = $('.langsw button[data-l="bn"]', w); if (bb) bb.click(); }
     $$('.ch-link', w).forEach(function(a){ if (CFG.channel) { a.href = CFG.channel; } else { a.removeAttribute('href'); a.classList.add('soon'); } });
