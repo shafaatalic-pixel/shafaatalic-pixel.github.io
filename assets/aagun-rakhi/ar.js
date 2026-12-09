@@ -117,6 +117,12 @@
     var go = function(tok){ if (tok) body.turnstile = tok; return AR.post('/api/relay/tool', body); };
     return (a || p ? keep.token() : Promise.resolve('')).then(go).then(function(r){
       if (keep) keep.reset();
+      // Human check failed: still record the text-free insights, and tell the page the copy was not kept.
+      if ((a || p) && r && r._status === 401) {
+        return AR.post('/api/relay/tool', { tool: tool, insights: insights, mid: AR.mid() }).then(function(r2){ r2 = r2 || {}; r2.keepFailed = true; return r2; });
+      }
+      return r;
+    }).then(function(r){
       if (r && r.ok) AR.t('relay_tool_save', { tool: tool, anon: r.anon ? 1 : 0, profile: r.profile ? 1 : 0 });
       return r;
     });

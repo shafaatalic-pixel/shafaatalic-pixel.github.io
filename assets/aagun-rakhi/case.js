@@ -55,7 +55,7 @@
     if (key === lastSaved) return; lastSaved = key;
     var filled = ['title','problem','role','result','learned'].filter(function(k){ return d[k]; }).length + (d.a.length ? 1 : 0);
     AR.saveTool('case', { lang: d.lang, fields: filled, actions: d.a.length, resultHasNumber: /[0-9০-৯]/.test(d.result), estimate: !!d.estimate, skills: d.skills, words: txt.split(/\s+/).length },
-      { text: txt }, keep).then(function(r){ var m = $('#cb-saved'); if (m && r && (r.anon || r.profile)) { m.textContent = r.profile ? 'Saved to your relay profile.' : 'Anonymous copy saved. Thank you.'; m.hidden = false; } });
+      { text: txt }, keep).then(function(r){ var m = $('#cb-saved'); if (m && r && (r.anon || r.profile || r.keepFailed)) { m.textContent = r.profile ? 'Saved to your relay profile.' : r.anon ? 'Anonymous copy saved. Thank you.' : 'Your copy was not saved this time (the quick human check did not finish). Try again in a moment.'; m.hidden = false; if (r.keepFailed) lastSaved = ''; } });
   }
   f.addEventListener('input', function(){ isExample = false; render(); }); f.addEventListener('change', render);
   var started = false;
@@ -85,7 +85,7 @@
     t('relay_ai', { tool: 'case', lang: f.elements.lang.value });
     AR.rewrite({ tool: 'case', lang: f.elements.lang.value, text: txt }, w).then(function(r){
       btn.disabled = false;
-      box.innerHTML = r && r.ok ? AR.renderAi(r.text) : '<p class="wait">' + (r && r.paused ? 'The AI helper is resting for today. Use "Copy AI polish prompt" with any AI assistant instead.' : 'That did not work. Please try again in a minute.') + '</p>';
+      box.innerHTML = r && r.ok ? AR.renderAi(r.text) : '<p class="wait">' + (r && r.paused ? 'The AI helper is resting for today. Use "Copy AI polish prompt" with any AI assistant instead.' : (r && r.needTurnstile ? 'The quick human check did not finish. Wait a few seconds and press the button again.' : 'That did not work. Please try again in a minute.')) + '</p>';
     });
   });
 })();

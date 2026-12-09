@@ -120,7 +120,7 @@
       AR.saveTool('cv', { role: d.role, level: d.level, lang: d.lang, score: ok, checks: checks, matched: m.matched, missing: m.missing, words: m.words, bullets: m.bullets, withNum: m.withNum, weak: m.weak, personal: m.personal },
         { text: d.cv, job: d.job }, keep).then(function(r){
           if (!msg) return;
-          msg.textContent = r && r.profile ? 'Saved to your relay profile.' : r && r.anon ? 'Anonymous copy saved. Thank you.' : '';
+          msg.textContent = r && r.profile ? 'Saved to your relay profile.' : r && r.anon ? 'Anonymous copy saved. Thank you.' : r && r.keepFailed ? 'Your copy was not saved this time (the quick human check did not finish). Run the check again to retry.' : '';
           msg.hidden = !msg.textContent;
         });
     }
@@ -155,7 +155,7 @@
     AR.rewrite(d, w).then(function(r){
       btn.disabled = false;
       if (r && r.ok) { box.innerHTML = AR.renderAi(r.text); box.setAttribute('data-raw', r.text); $('#cv-ai-acts').hidden = false; return; }
-      box.innerHTML = '<p class="wait">' + (r && r.paused ? 'The AI helper is resting for today. Use the prompt below with any AI assistant instead.' : r && r._status === 429 ? 'That is the limit for today on this device. Use the prompt below instead.' : 'That did not work. Please try again in a minute, or use the prompt below.') + '</p>';
+      box.innerHTML = '<p class="wait">' + (r && r.paused ? 'The AI helper is resting for today. Use the prompt below with any AI assistant instead.' : r && r._status === 429 ? 'That is the limit for today on this device. Use the prompt below instead.' : (r && r.needTurnstile ? 'The quick human check did not finish. Wait a few seconds and press the button again.' : 'That did not work. Please try again in a minute, or use the prompt below.')) + '</p>';
     });
   });
   $('#cv-ai-copy').addEventListener('click', function(){ AR.copy($('#cv-ai').getAttribute('data-raw') || ''); this.textContent = 'Copied'; t('tool_share', { tool: 'cv_shaper', method: 'ai_copy' }); });
