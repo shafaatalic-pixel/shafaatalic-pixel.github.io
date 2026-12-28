@@ -57,7 +57,7 @@
         { "@type": "ListItem", "position": 3, "name": "Who is accountable when the agent decides?", "item": "https://shafaatalichoyon.com/ai-agent-accountability.html" }
       ]
     },
-    {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the WISeR model?","acceptedAnswer":{"@type":"Answer","text":"WISeR is a Medicare pilot that started in January 2026 in six states: New Jersey, Ohio, Oklahoma, Texas, Arizona and Washington. Private vendors use AI to review prior authorization requests for 13 services in its first year. Records released by the Electronic Frontier Foundation show two vendors denied 5,944 requests in the first three months. CMS's six-month report shows the pilot decided 184,889 requests from January to June 2026 and did not approve 16%."}},{"@type":"Question","name":"What is ARPA-H's ADVOCATE program?","acceptedAnswer":{"@type":"Answer","text":"ADVOCATE is a four-year, $62.7 million ARPA-H program announced on 9 September 2026 to build an AI agent that supports heart failure patients between visits and escalates to their care team. It includes clinician-built rules that check each action before it runs, a supervisory AI from Stanford and independent evaluation by Johns Hopkins Applied Physics Laboratory."}},{"@type":"Question","name":"Who is responsible when an AI system makes a healthcare decision?","acceptedAnswer":{"@type":"Answer","text":"There is no single answer in US law yet. In Medicare's WISeR pilot, a clinician must review every denial, and patients can appeal. Bangladesh's draft National AI Policy goes further: it keeps life-altering clinical decisions with certified medical professionals and puts strict liability on those who deploy high-risk AI."}}]}
+    {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the WISeR model?","acceptedAnswer":{"@type":"Answer","text":"WISeR is a Medicare pilot that started in January 2026 in six states: New Jersey, Ohio, Oklahoma, Texas, Arizona and Washington. Private vendors use AI to review prior authorization requests for 13 services in its first year. Records released by the Electronic Frontier Foundation show two vendors denied 5,944 requests in the first three months. CMS's six-month report shows the pilot decided 184,889 requests from January to June 2026 and did not approve 16%."}},{"@type":"Question","name":"What is ARPA-H's ADVOCATE program?","acceptedAnswer":{"@type":"Answer","text":"ADVOCATE is a four-year, $62.7 million ARPA-H program announced on 9 September 2026 to build an AI agent that supports heart failure patients between visits and escalates to their care team. It includes clinician-built rules that check each action before it runs, a supervisory AI from Stanford and independent evaluation by Johns Hopkins Applied Physics Laboratory."}},{"@type":"Question","name":"Who is responsible when an AI system makes a healthcare decision?","acceptedAnswer":{"@type":"Answer","text":"There is no single answer in US law yet. In Medicare's WISeR pilot, a clinician must review every denial, and patients can appeal. Bangladesh's January 2026 draft National AI Policy went further: it kept life-altering clinical decisions with certified medical professionals and put strict liability on those who deploy high-risk AI. That draft is now being rewritten."}}]}
   ]
 }
 </script>
@@ -222,7 +222,7 @@
 
     <p>CMS says a qualified clinician reviews every denial. That sounds like accountability, but research cited by the EFF suggests reviewers are swayed by the first answer they see. A human who signs off on an AI's decision without the time or the authority to overturn it is a rubber stamp.</p>
 
-    <p>Appeals are not a fix either. Across Medicare Advantage in 2024, insurers handled nearly <b>53 million</b><sup class="cref"><a href="#src-4">4</a></sup> prior authorization requests and denied <b>4.1 million</b><sup class="cref"><a href="#src-4">4</a></sup>. Just <b>11.5%</b><sup class="cref"><a href="#src-4">4</a></sup> of denials were appealed, and <b>80.7%</b><sup class="cref"><a href="#src-4">4</a></sup> of appeals overturned the denial. Read those two numbers together. Most wrong denials are never challenged, because the cost of the challenge sits with a sick patient, not with the system that made the call.</p>
+    <p>Appeals are not a fix either. Across Medicare Advantage in 2024, insurers handled nearly <b>53 million</b><sup class="cref"><a href="#src-4">4</a></sup> prior authorization requests and denied <b>4.1 million</b><sup class="cref"><a href="#src-4">4</a></sup>. Just <b>11.5%</b><sup class="cref"><a href="#src-4">4</a></sup> of denials were appealed, and <b>80.7%</b><sup class="cref"><a href="#src-4">4</a></sup> of those appeals partly or fully overturned the denial. These are all prior authorization denials, not only ones an AI touched. Read the two numbers together. Most denials are never appealed, so nobody knows how many of the rest were wrong, and the cost of finding out sits with a sick patient, not with the system that made the call.</p>
 
     <div class="pull">An AI decision needs an owner who can be named, a log anyone can check, and a cost for being wrong. Without all three, "human in the loop" is decoration.</div>
 
@@ -241,7 +241,7 @@
 
     <h2>Bangladesh wrote the owner into its policy draft</h2>
 
-    <p>In January 2026, Bangladesh published a draft National AI Policy for consultation. It sorts AI into four risk tiers and puts healthcare in the high-risk group. It says life-altering clinical decisions will remain with certified medical professionals, and it introduces <b>strict liability</b><sup class="cref"><a href="#src-5">5</a></sup> for high-risk AI, so the deployer answers for harm whatever it intended. An independent oversight committee would audit systems for bias. The policy is still being formulated<sup class="cref"><a href="#src-6">6</a></sup>, but the instinct is right, and it is the part the US debate keeps skipping. America argues about whether a human looked at the decision. The Bangladesh draft asks who pays when it is wrong.</p>
+    <p>In January 2026, Bangladesh published a draft National AI Policy for consultation. It sorts AI into four risk tiers and puts healthcare in the high-risk group. It says life-altering clinical decisions will remain with certified medical professionals, and it introduces <b>strict liability</b><sup class="cref"><a href="#src-5">5</a></sup> for high-risk AI, so the deployer answers for harm whatever it intended. An independent oversight committee would audit systems for bias. The policy is still being rewritten<sup class="cref"><a href="#src-6">6</a></sup>, so none of this is final. The instinct is right, though, and it is the part the US debate keeps skipping. America argues about whether a human looked at the decision. The Bangladesh draft asked who pays when it is wrong.</p>
 
     <p>I learned why that matters at national scale. At SureCash we delivered a government stipend to about <b>10 million</b> beneficiaries on mobile money. At that size, every automated rule touches thousands of families, and a payment that fails without a named owner simply disappears into a queue. Scale does not forgive vague ownership. It multiplies it.</p>
 
@@ -264,9 +264,9 @@
     <ul class="principles">
       <li><b>Two WISeR vendors denied 5,944 Medicare requests in three months,</b> and one request waited 83 days for an answer.</li>
       <li><b>Vendors are paid for denials but not for denials reversed on appeal,</b> so the incentive points the wrong way.</li>
-      <li><b>Appeals do not fix it:</b> in Medicare Advantage only 11.5% of denials were appealed, and 80.7% of those were overturned.</li>
+      <li><b>Appeals do not fix it:</b> in Medicare Advantage only 11.5% of denials were appealed, and 80.7% of those appeals partly or fully overturned the denial.</li>
       <li><b>ARPA-H's $62.7 million ADVOCATE program builds accountability in,</b> with a rule gate, a supervisor agent and an outside evaluator.</li>
-      <li><b>Bangladesh's draft AI policy names the owner:</b> clinicians keep life-altering decisions and deployers carry strict liability.</li>
+      <li><b>Bangladesh's January 2026 draft AI policy named the owner:</b> clinicians kept life-altering decisions and deployers carried strict liability. The policy is now being rewritten.</li>
     </ul>
 
     <p><b>If your AI agent made a wrong call tomorrow, could you name the person who owns it within one minute?</b></p>
@@ -282,7 +282,7 @@
       </div>
       <div class="faq-item">
         <h3>Who is responsible when an AI system makes a healthcare decision?</h3>
-        <p>There is no single answer in US law yet. In Medicare's WISeR pilot, a clinician must review every denial, and patients can appeal. Bangladesh's draft National AI Policy goes further: it keeps life-altering clinical decisions with certified medical professionals and puts strict liability on those who deploy high-risk AI.</p>
+        <p>There is no single answer in US law yet. In Medicare's WISeR pilot, a clinician must review every denial, and patients can appeal. Bangladesh's January 2026 draft National AI Policy went further: it kept life-altering clinical decisions with certified medical professionals and put strict liability on those who deploy high-risk AI. That draft is now being rewritten.</p>
       </div>
     </section>
 
